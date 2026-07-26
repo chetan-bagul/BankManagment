@@ -16,7 +16,7 @@ This workspace contains the full BankManagment / EazyBank microservice set. Each
 
 ## Repository Purpose
 
-This repository is the working set for the Section-8 microservices chapter of the BankManagment / EazyBank project. It is meant to show how a small Spring Cloud system is assembled from separate deployable services rather than from one monolithic application.
+This repository is the working  BankManagement / EazyBank project. It is meant to show how a small Spring Cloud system is assembled from separate deployable services rather than from one monolithic application.
 
 That means each service has its own:
 
