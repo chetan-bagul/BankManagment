@@ -24,6 +24,45 @@ The system is built around Spring Cloud.
 - `gatewayserver` provides the external entry point for the microservices
 - `docker-compose` contains environment-specific service orchestration files for `default`, `qa`, and `prod`
 
+## How The Project Works
+
+The services are designed to work together in a fixed flow:
+
+1. `configserver` starts first and provides externalized configuration for the other services.
+2. `eurekaserver` starts next and acts as the service registry.
+3. `accounts`, `cards`, and `loans` start after that, pull config from the config server, and register themselves in Eureka.
+4. `gatewayserver` starts last and routes client traffic to the registered services.
+5. Client requests enter through the gateway or directly through a service port during local development.
+
+For a new user, the practical flow is:
+
+- Start `configserver`
+- Start `eurekaserver`
+- Start `accounts`
+- Start `cards`
+- Start `loans`
+- Start `gatewayserver`
+- Call the API you need through the service directly or through the gateway
+
+The `accounts` service has two important controller entry points:
+
+- [`AccountsController.java`](accounts/src/main/java/com/eazybytes/accounts/controller/AccountsController.java) for create, fetch, update, delete, and service-info endpoints
+- [`CustomerController.java`](accounts/src/main/java/com/eazybytes/accounts/controller/CustomerController.java) for customer-details lookup using mobile number plus the correlation header
+
+Typical request path for the customer-details lookup:
+
+```text
+Client -> Gateway -> accounts service -> CustomerController -> service layer -> database
+```
+
+Typical request path for account CRUD:
+
+```text
+Client -> Gateway -> accounts service -> AccountsController -> service layer -> repository -> database
+```
+
+The same pattern applies to `cards` and `loans`.
+
 ## Technology Stack
 
 | Area | Technology |
