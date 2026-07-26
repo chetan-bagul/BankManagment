@@ -57,7 +57,26 @@ services:
       file: common-config.yml
       service: microservice-eureka-config
 
-
+  accounts1:
+    image: "chetanbagul148/accounts:s9"
+    container_name: accounts1-ms
+    ports:
+      - "8081:8080"
+    healthcheck:
+      test: "curl --fail --silent localhost:8080/actuator/health/readiness | grep UP || exit 1"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    depends_on:
+      configserver:
+        condition: service_healthy
+    environment:
+      # Second accounts instance registered with the same service name so Eureka and the gateway can load-balance requests.
+      SPRING_APPLICATION_NAME: "accounts"
+    extends:
+      file: common-config.yml
+      service: microservice-eureka-config
 
 
   loans:
