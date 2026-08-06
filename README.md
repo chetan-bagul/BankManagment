@@ -1,59 +1,140 @@
-# EasyBank
+﻿# EasyBank
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.8.
+A lightweight Angular banking front-end demo application that provides a dashboard-style interface to manage customer accounts, loans, and cards.
 
-## Development server
+## Project Overview
 
-To start a local development server, run:
+EasyBank is built with Angular 22 and demonstrates:
+- A single-page banking workspace with tabs for Accounts, Loans, and Cards
+- Client-side routing-ready architecture and reactive UI state using Angular signals
+- Form-driven operations for Create, Fetch, Update, Delete, and Customer Overview
+- Backend proxy support with a gateway base route (`/eazybank`)
 
-```bash
-ng serve
-```
+## Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Login flow using a sample credential set (`admin` / `admin123`)
+- Dashboard metrics for accounts, loans, and cards
+- CRUD-style operations for banking resources
+- Sample request payload generation and response display
+- Notification toast for completed requests
+- Local storage persistence for dashboard totals
 
-## Code scaffolding
+## Prerequisites
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js (recommended latest LTS)
+- npm (included with Node.js)
+- Angular CLI (optional, but useful for local development and build commands)
 
-```bash
-ng generate component component-name
-```
+## Installation
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+From the project root (`easyBank`):
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
+## Running the App
 
-For end-to-end (e2e) testing, run:
+Start the local development server:
 
 ```bash
-ng e2e
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Open the browser at:
 
-## Additional Resources
+```text
+http://localhost:4200/
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The app will reload automatically when source files change.
+
+## Available Scripts
+
+- `npm start` / `ng serve` - Launch the local development server
+- `npm run build` - Build the application for production
+- `npm run watch` - Build continuously in development mode
+- `npm test` - Run unit tests using Vitest
+
+## Application Behavior
+
+The app is a front-end client only. It communicates with backend services through a gateway proxy at `/eazybank`.
+
+### Gateway and Proxy
+
+The local proxy configuration forwards `/eazybank` requests to `http://localhost:8072`.
+
+### Backend service routes
+
+The UI calls the following backend API routes for each service:
+
+Accounts service (`/eazybank/accounts/api`):
+- `POST /eazybank/accounts/api/create` - create a new account resource
+- `GET /eazybank/accounts/api/fetch?mobileNumber={mobileNumber}` - fetch account details by mobile number
+- `PUT /eazybank/accounts/api/update` - update account details
+- `DELETE /eazybank/accounts/api/delete?mobileNumber={mobileNumber}` - delete an account by mobile number
+- `GET /eazybank/accounts/api/fetchCustomerDetails?mobileNumber={mobileNumber}` - fetch customer overview data
+- `GET /eazybank/accounts/api/build-info` - health/build info check
+- `GET /eazybank/accounts/api/counts` - retrieve account totals for dashboard metrics
+
+Loans service (`/eazybank/loans/api`):
+- `POST /eazybank/loans/api/create` - create a new loan record
+- `GET /eazybank/loans/api/fetch?mobileNumber={mobileNumber}` - fetch loan details by mobile number
+- `PUT /eazybank/loans/api/update` - update loan details
+- `DELETE /eazybank/loans/api/delete?mobileNumber={mobileNumber}` - delete a loan record by mobile number
+- `GET /eazybank/loans/api/build-info` - health/build info check
+- `GET /eazybank/loans/api/count` - retrieve loan totals for dashboard metrics
+
+Cards service (`/eazybank/cards/api`):
+- `POST /eazybank/cards/api/create` - create a new card record
+- `GET /eazybank/cards/api/fetch?mobileNumber={mobileNumber}` - fetch card details by mobile number
+- `PUT /eazybank/cards/api/update` - update card details
+- `DELETE /eazybank/cards/api/delete?mobileNumber={mobileNumber}` - delete a card record by mobile number
+- `GET /eazybank/cards/api/build-info` - health/build info check
+- `GET /eazybank/cards/api/count` - retrieve card totals for dashboard metrics
+
+### Supported operations
+
+- `create` (POST)
+- `fetch` (GET)
+- `update` (PUT)
+- `delete` (DELETE)
+- `overview` (GET for customer profile overview, accounts only)
+
+> Note: This repository does not include the backend API implementation. The UI can still be started locally, but requests require a compatible backend or proxy configuration.
+
+## Login Credentials
+
+Use the built-in sample credentials to sign in:
+
+- Username: `admin`
+- Password: `admin123`
+
+## Project Structure
+
+Key files and folders:
+
+- `src/app/app.ts` - Main application component and UI logic
+- `src/app/app.html` - Root application template
+- `src/app/app.css` - Application styling
+- `src/app/app.routes.ts` - Router configuration (currently no routes defined)
+- `package.json` - Project dependencies and scripts
+- `angular.json` - Angular project configuration
+- `proxy.conf.json` - Proxy configuration for backend API requests (if used)
+
+## Dependencies
+
+- Angular 22
+- RxJS 7.8
+- TypeScript 6.0
+- Prettier 3.8
+- Vitest 4.0
+
+## Notes
+
+- If the app cannot reach the backend, the UI shows a helpful error message recommending a dev server restart.
+- The code uses Angular standalone components and the modern signal-based reactive model.
+
+## License
+
+This project is provided for demonstration purposes. Update the license information as needed.
